@@ -16,16 +16,15 @@ The OI consists of four thematic dimensions, each contributing 25% to the overal
 
 | Theme | Indicators (working grouping) |
 |---|---|
-| Land Use & Environmental Features | Impaired water bodies, solid waste sites and threats (SmATS), tree canopy deficit, impervious surface coverage |
+| Land Use & Environmental Features | Impaired water bodies, solid waste sites and threats (SmATS), tree canopy deficit, impervious surface coverage, pesticides |
 | Health Vulnerability | Asthma, low birth weight, cardiovascular disease |
 | Heat & Climate Exposure | Ozone, PM2.5, diesel particulate matter, traffic, maximum land surface temperature, mean land surface temperature |
 | Demographic & Social Vulnerability | Linguistic isolation, poverty, housing burden, children, elderly, outdoor workers, households without vehicle access, population density, energy burden |
 
-**Verification note:** Pesticide exposure also appears in the project’s indicator inventory but its final theme assignment is not confirmed here. Reconcile this table with the final analysis script and metadata before publication.
 
 ## Data sources
 
-The project draws on CalEnviroScreen, American Community Survey five year estimates, tree canopy and National Land Cover Database products, the DOE Low Income Energy Affordability Data (LEAD) Tool, and remotely sensed land surface temperature data. Consult the project metadata for exact dataset versions, observation periods, units, spatial coverage and citations. These details should be verified against the final input files.
+The project draws on CalEnviroScreen, American Community Survey five year estimates, National Land Cover Database products, the DOE Low Income Energy Affordability Data (LEAD) Tool, and remotely sensed land surface temperature data. 
 
 ## Methodology
 
@@ -34,7 +33,7 @@ The project draws on CalEnviroScreen, American Community Survey five year estima
 3. Normalize indicators to a common scale from 0 to 1, orienting each so higher values represent greater priority. Tree canopy deficit is already oriented in this direction.
 4. Calculate each theme score as the mean of its normalized indicators.
 5. Calculate the OI as the mean of the four theme scores.
-6. Rank census tracts in descending order of OI, with rank 1 representing the highest priority. Document the tie handling method used in the analysis.
+6. Census tracts were ranked in descending order of their OI scores, with a rank of 1 representing the highest priority for urban greening interventions. When census tracts had identical OI scores, they were assigned the same rank to reflect equal priority.
 
 For indicator j in tract i, min–max normalization is:
 
@@ -52,11 +51,11 @@ Document whether normalization bounds were calculated using only San Joaquin Val
 
 ## Sensitivity analysis
 
-The sensitivity analysis was conducted to determine how changes in theme weights and indicator selection affect OI scores and the relative rankings of census tracts across the San Joaquin Valley.
+The sensitivity analysis assessed how changes in theme weights and indicator selection affect OI scores and the relative rankings of census tracts across the San Joaquin Valley.
 
 - Theme weighting: compare alternative theme weights against the equal weighting baseline, maintaining a total weight of 100%.
 - Indicator removal: remove one indicator at a time, recalculate its theme score and retain the theme weight of 25%. This method is sensitive to the number of indicators within each theme.
-- Proposed standardized weight perturbation: increase or decrease one indicator’s overall OI weight by a fixed number of percentage points and redistribute the adjustment among the remaining indicators in the same theme. Keep each theme at 25% and prevent negative weights. Test feasible magnitudes such as 1 and 2 percentage points to evaluate ranking robustness. This is a proposed extension, not a confirmed completed analysis.
+- Proposed standardized weight perturbation: increase or decrease one indicator’s overall OI weight by a fixed number of percentage points and redistribute the adjustment among the remaining indicators in the same theme. Keep each theme at 25% and prevent negative weights. Test feasible magnitudes such as 1 and 2 percentage points to evaluate ranking robustness.
 
 Score change: `ΔOI_i = OI_i,scenario − OI_i,baseline`
 
@@ -64,30 +63,16 @@ Signed rank change: `ΔR_i = R_i,scenario − R_i,baseline`
 
 Negative rank changes indicate movement toward higher priority; positive changes indicate movement toward lower priority. Absolute changes quantify magnitude without direction. With fixed normalized values and linear weight redistribution, score changes are proportional to the perturbation magnitude, whereas rank changes depend on the relative positions of all tracts.
 
-High priority retention can be calculated as the percentage of baseline high priority tracts that remain high priority under an alternative scenario. Document the threshold or selection rule used.
+To assess whether identifying high-priority areas was sensitive to changes in the weighting scheme, we classified census tracts based on their relative OI rankings. Rather than using a fixed OI threshold, we selected four percentile thresholds to examine whether retaining high-priority census tracts varied with the proportion of census tracts selected.
 
 ## Software and reproducibility
 
 The project uses R/RStudio for data processing, index calculation, sensitivity analysis and visualization; ArcGIS Pro for spatial analysis and mapping; and Google Earth Engine for remote sensing workflows where applicable.
 
-R packages used in project workflows include `readxl`, `dplyr`, `tidyr`, `writexl`, `ggplot2` and `patchwork`.
-
-Suggested repository organization (adapt to actual filenames):
-
-```text
-README.md
-data/          # Input and processed indicator data
-metadata/      # Indicator definitions, sources and units
-scripts/       # Normalization, index and sensitivity analysis
-outputs/       # Index scores, rankings and sensitivity tables
-figures/       # Maps, plots and legends
-```
-
-To reproduce the analysis, obtain the input datasets, verify the metadata and paths, run preprocessing and normalization, calculate baseline scores and ranks, then run sensitivity scenarios and export results. Exact script names, software versions and execution commands should be added once the repository is finalized.
 
 ## Interpretation and limitations
 
-Although the OI identifies relative priorities for urban greening across the San Joaquin Valley, the results are dependent on the indicators selected, the normalization method and the weights assigned to each theme. For example, indicators that are strongly correlated may capture similar aspects of vulnerability. Given that the analysis was conducted at the census tract level, it is also difficult to determine how these conditions vary within individual neighborhoods. Local conditions such as water availability, maintenance requirements, available planting space and community priorities should be considered before selecting an intervention.
+Although the OI identifies relative priorities for urban greening across the San Joaquin Valley, the results are dependent on the indicators selected, the normalization method and the weights assigned to each theme. For example, strongly correlated indicators may capture similar aspects of vulnerability. Given that the analysis was conducted at the census tract level, it is also difficult to determine how these conditions vary within individual neighborhoods. Local conditions such as water availability, maintenance requirements, available planting space and community priorities should be considered before selecting an intervention.
 
 ## Citation and acknowledgments
 
