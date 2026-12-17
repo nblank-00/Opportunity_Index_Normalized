@@ -6,9 +6,9 @@
 
 ## Overview
 
-The Opportunity Index (OI) was developed to identify census tracts across California’s San Joaquin Valley where urban greening interventions may provide greater opportunities to address environmental hazards and social vulnerabilities. Given that exposure to extreme heat and air pollution varies across the region, the index considers four dimensions of vulnerability to determine where these conditions overlap. Stockton and San Joaquin County serve as areas of focused analysis. The final number of census tracts should be confirmed using the San Joaquin Valley study boundary.
+The Opportunity Index (OI) was developed to identify census tracts across California’s San Joaquin Valley where urban greening interventions may provide greater opportunities to address environmental hazards and social vulnerabilities. Given that exposure to extreme heat and air pollution varies across the region, the index considers four dimensions of vulnerability to determine where these conditions overlap. 
 
-Higher OI scores indicate greater relative priority for urban greening interventions. Although the index identifies areas of greater need, it does not necessarily indicate how much cooling an intervention would provide or whether an intervention is feasible at a particular location.
+Higher OI scores indicate greater relative priority for urban greening interventions. Limitation: Although the index identifies areas of greater need, it does not necessarily indicate how much cooling an intervention would provide or whether an intervention is feasible at a particular location.
 
 ## Index structure
 
