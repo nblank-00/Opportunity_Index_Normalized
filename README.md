@@ -6,13 +6,13 @@
 
 ## Overview
 
-The Opportunity Index (OI) identifies census tracts where urban greening interventions may address overlapping environmental hazards, heat exposure, health vulnerability and social vulnerability. The study covers 1,663 census tracts across California’s Central Valley, with Stockton and San Joaquin County as areas of focused analysis.
+The Opportunity Index (OI) was developed to identify census tracts across California’s San Joaquin Valley where urban greening interventions may provide greater opportunities to address environmental hazards and social vulnerabilities. Given that exposure to extreme heat and air pollution varies across the region, the index considers four dimensions of vulnerability to determine where these conditions overlap. Stockton and San Joaquin County serve as areas of focused analysis. The final number of census tracts should be confirmed using the San Joaquin Valley study boundary.
 
-Higher OI scores indicate greater relative priority for intervention. The index measures relative need rather than the predicted cooling benefit or physical feasibility of a specific intervention.
+Higher OI scores indicate greater relative priority for urban greening interventions. Although the index identifies areas of greater need, it does not necessarily indicate how much cooling an intervention would provide or whether an intervention is feasible at a particular location.
 
 ## Index structure
 
-The baseline index assigns equal weights (25%) to four themes. Indicators within each theme receive equal weights.
+The OI consists of four thematic dimensions, each contributing 25% to the overall index. Given that the number of indicators varies across the four themes, indicators are averaged within their respective themes before calculating the OI.
 
 | Theme | Indicators (working grouping) |
 |---|---|
@@ -29,7 +29,7 @@ The project draws on CalEnviroScreen, American Community Survey five year estima
 
 ## Methodology
 
-1. Harmonize census tract identifiers and geographic boundaries across input datasets. Preserve GEOIDs as character strings.
+1. Select census tracts within the San Joaquin Valley study boundary and harmonize census tract identifiers across input datasets. Preserve GEOIDs as character strings.
 2. Join indicator data to the census tract geography and document missing values and exclusions.
 3. Normalize indicators to a common scale from 0 to 1, orienting each so higher values represent greater priority. Tree canopy deficit is already oriented in this direction.
 4. Calculate each theme score as the mean of its normalized indicators.
@@ -48,11 +48,11 @@ The baseline index is:
 
 `OI_i = 0.25 × LU_i + 0.25 × HV_i + 0.25 × HE_i + 0.25 × SV_i`
 
-Normalization bounds, missing data treatment and constant indicator handling must be documented in the final workflow.
+Document whether normalization bounds were calculated using only San Joaquin Valley tracts or inherited from a broader input dataset. These approaches may produce different scores. Missing data treatment and constant indicator handling must also be documented in the final workflow.
 
 ## Sensitivity analysis
 
-The analysis evaluates how changes in weighting and indicator composition affect OI scores and relative census tract rankings.
+The sensitivity analysis was conducted to determine how changes in theme weights and indicator selection affect OI scores and the relative rankings of census tracts across the San Joaquin Valley.
 
 - Theme weighting: compare alternative theme weights against the equal weighting baseline, maintaining a total weight of 100%.
 - Indicator removal: remove one indicator at a time, recalculate its theme score and retain the theme weight of 25%. This method is sensitive to the number of indicators within each theme.
@@ -87,14 +87,13 @@ To reproduce the analysis, obtain the input datasets, verify the metadata and pa
 
 ## Interpretation and limitations
 
-The OI supports relative spatial prioritization and does not establish causal relationships or quantify the expected benefits of urban greening. Results depend on indicator selection, normalization, weighting, geographic scale and data quality. Correlated indicators may represent overlapping dimensions of vulnerability. Census tract averages can conceal variation within neighborhoods. Implementation decisions should also consider local site conditions, water availability, maintenance, community priorities and intervention feasibility.
+Although the OI identifies relative priorities for urban greening across the San Joaquin Valley, the results are dependent on the indicators selected, the normalization method and the weights assigned to each theme. For example, indicators that are strongly correlated may capture similar aspects of vulnerability. Given that the analysis was conducted at the census tract level, it is also difficult to determine how these conditions vary within individual neighborhoods. Local conditions such as water availability, maintenance requirements, available planting space and community priorities should be considered before selecting an intervention.
 
 ## Citation and acknowledgments
 
 The index builds on an opportunity assessment framework associated with Lawrence Livermore National Laboratory (Pett-Ridge, 2023). Add the verified full reference, manuscript citation, funding acknowledgments and dataset citations before public release.
 
-## License and contact
+## Contact
 
-License: Not yet specified. Review source dataset terms before redistributing inputs.
+Contact: nblank@ucmerced.edu
 
-Contact: Noah Blank, University of California, Merced. Add preferred contact information before publication.
